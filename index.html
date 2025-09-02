@@ -1,0 +1,206 @@
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Polygamy Transition Guide</title>
+    <script src="https://cdn.jsdelivr.net/npm/react@18.0.0/umd/react.development.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/react-dom@18.0.0/umd/react-dom.development.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@babel/standalone/babel.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css"></link>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f5f5f5;
+        }
+        
+        .glow-effect {
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.7);
+            transition: all 0.5s ease-in-out;
+        }
+        
+        .color-transition {
+            animation: colorChange 2s infinite alternate;
+        }
+        
+        @keyframes colorChange {
+            0% { color: #ff4500; }
+            25% { color: #32cd32; }
+            50% { color: #1e90ff; }
+            75% { color: #ffd700; }
+            100% { color: #ff1493; }
+        }
+        
+        .image-container {
+            display: none;
+            opacity: 0;
+            transition: opacity 0.5s ease-in-out;
+        }
+        
+        .image-container.show {
+            display: block;
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const App = () => {
+            const [selectedCommandment, setSelectedCommandment] = React.useState(null);
+            const [voices, setVoices] = React.useState([]);
+            const synth = window.speechSynthesis;
+            
+            React.useEffect(() => {
+                // Load available voices
+                const loadVoices = () => {
+                    const availableVoices = synth.getVoices();
+                    setVoices(availableVoices.filter(v => v.lang.includes('en')));
+                };
+                
+                loadVoices();
+                synth.onvoiceschanged = loadVoices;
+            }, []);
+            
+            const speakText = (text) => {
+                if (synth.speaking) {
+                    synth.cancel();
+                }
+                
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.rate = 0.9;
+                utterance.pitch = 1;
+                utterance.volume = 1;
+                
+                if (voices.length > 0) {
+                    utterance.voice = voices[0]; // Use first available English voice
+                }
+                
+                synth.speak(utterance);
+            };
+            
+            const handleCommandmentClick = (index) => {
+                setSelectedCommandment(index);
+                setTimeout(() => {
+                    speakText(`Commandment ${index + 1}: ${commandments[index].title}`);
+                }, 500);
+            };
+            
+            const commandments = [
+                {
+                    title: "Reject Monogamy Outright",
+                    description: "Ayoko na magpakasal sa isa lang.",
+                    detail: "Refuse lifelong 1-on-1 commitments. Prioritize open/poly relationships."
+                },
+                {
+                    title: "Focus on New Connections, Not Exes",
+                    description: "Hindi makamove on kayna ex… iwan si ex focus mga bagong darating.",
+                    detail: "Cut ties with ex-partners. Redirect energy to new people."
+                },
+                {
+                    title: "Eliminate Jealousy in Relationships",
+                    description: "Sunugin natin ang close relationship ayaw nina third party… si ex selosa red flag.",
+                    detail: "Avoid possessive partners. Polygamy is a green flag (non-jealous)."
+                },
+                {
+                    title: "Embrace Non-Monogamy",
+                    description: "Kung ayaw nina ex monogamy… iwan si ex may iba pa naman dyan.",
+                    detail: "Reject 1-on-1 expectations. Seek multiple partners openly."
+                },
+                {
+                    title: "Prioritize Self-Growth Over Age",
+                    description: "Move on sa age 30… maraming egg cells na mga karelasyon.",
+                    detail: "Use time to build diverse connections, not just romantic ones."
+                },
+                {
+                    title: "Never Reconcile with Unfaithful Exes",
+                    description: "Kung babalik si ex 1 is to 1… wag na balikan kasi may third party na yan.",
+                    detail: "If an ex returns after cheating, reject them. You deserve better."
+                },
+                {
+                    title: "Consider Concubinage (If Single)",
+                    description: "Mangabit ka sa mga concubinage basta single safe… kapag taken kasi selosa red flag.",
+                    detail: "For single people: explore consensual non-monogamy. Avoid if already committed (jealousy risk)."
+                },
+                {
+                    title: "Respect Maternal Bonds",
+                    description: "Marami akong nanay i respect that.",
+                    detail: "Honor mothers/parental figures. Their approval matters."
+                },
+                {
+                    title: "Avoid Emotional Manipulation",
+                    description: "Kung mahal ka ni nanay ex hindi ka nya bubuntisin sa iba… kapag nabuntis si ex nanay sa iba… hindi kita mahal nanay ex.",
+                    detail: "Reject partners who use pregnancy/children to control you. Your feelings matter."
+                },
+                {
+                    title: "Choose Intelligence Over Emotion",
+                    description: "Utak delikado timbang mas better to walk away… past is past.",
+                    detail: "Prioritize logic over heartache. Move forward decisively."
+                }
+            ];
+            
+            return (
+                <div className="container mx-auto px-4 py-8 max-w-4xl">
+                    <h1 className="text-3xl font-bold mb-8 text-center">10 Commandments for Moving On</h1>
+                    
+                    <table className="w-full border-collapse">
+                        <thead>
+                            <tr className="bg-gray-200">
+                                <th className="border p-3 text-left">#</th>
+                                <th className="border p-3 text-left">Commandment</th>
+                                <th className="border p-3 text-left">Description</th>
+                                <th className="border p-3 text-left">Details</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {commandments.map((cmd, index) => (
+                                <tr key={index} className="hover:bg-gray-100 cursor-pointer" onClick={() => handleCommandmentClick(index)}>
+                                    <td className="border p-3">{index + 1}</td>
+                                    <td className="border p-3 font-medium">{cmd.title}</td>
+                                    <td className="border p-3 italic">{cmd.description}</td>
+                                    <td className="border p-3">{cmd.detail}</td>
+                                </tr>
+                            ))}
+                        </tbody>
+                    </table>
+                    
+                    {/* Image container for selected commandment */}
+                    {selectedCommandment !== null && (
+                        <div className={`mt-8 image-container ${selectedCommandment === selectedCommandment ? 'show' : ''}`}>
+                            <img 
+                                src={`https://picsum.photos/seed/commandment${selectedCommandment + 1}/800/400.jpg`} 
+                                alt={`Commandment ${selectedCommandment + 1}`} 
+                                className="w-full rounded-lg shadow-lg"
+                            />
+                            <p className="mt-4 text-center text-xl font-semibold color-transition glow-effect">
+                                Selected: {commandments[selectedCommandment].title}
+                            </p>
+                        </div>
+                    )}
+                    
+                    <div className="mt-12 bg-white p-6 rounded-lg shadow-md">
+                        <h2 className="text-2xl font-bold mb-4">Key Mindset Shifts</h2>
+                        <ul className="list-disc pl-6 space-y-2">
+                            <li><strong>Polygamy > Monogamy:</strong> Idol ko sina solomon maraming kabit… kaya pala divorce, annulment break 3 exes loko ka pala e.</li>
+                            <li><strong>Concubinage vs. Adultery:</strong> Kung adultery kayo concubinage na kami masarap yung maraming minamahal.</li>
+                            <li><strong>No Regrets, No Looking Back:</strong> Wag ka duwag tanga siya move on hindi kita mahal hanap ka iba.</li>
+                            <li><strong>Build a Support Network:</strong> Imbitado sa party. gusto ko kayong magstay sa lahat ng boundaries.</li>
+                        </ul>
+                    </div>
+                    
+                    <div className="mt-8 bg-yellow-50 p-6 rounded-lg border border-yellow-200">
+                        <h2 className="text-xl font-bold mb-2">Final Reminder</h2>
+                        <p className="italic">"Past is past. Mapapatawad ko sila maraming consent basta walang iwanan."</p>
+                        <p className="mt-2">→ Forgive but don't forget. Ensure all parties agree to non-monogamy without coercion.</p>
+                    </div>
+                </div>
+            );
+        };
+        
+        ReactDOM.render(<App />, document.getElementById('root'));
+    </script>
+</body>
+</html>
